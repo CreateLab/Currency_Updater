@@ -1,0 +1,14 @@
+{
+    "currencyLink": "https://www.cbr-xml-daily.ru/daily_json.js",
+    "db": {
+        "host": "localhost",
+        "port": 5432,
+        "user": "postgres",
+        "password": "123",
+        "dbname": "postgres",
+        "sslmode": "disable"
+    },
+    "server":{
+        "port": 8080
+    }
+}

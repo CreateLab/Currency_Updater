@@ -1,0 +1,80 @@
+definitions:
+  entity.Currency:
+    properties:
+      charCode:
+        description: Код валюты
+        type: string
+      date:
+        description: Дата курса
+        type: string
+      name:
+        type: string
+      nominal:
+        type: integer
+      previous:
+        format: float64
+        type: number
+      value:
+        format: float64
+        type: number
+    type: object
+info:
+  contact: {}
+paths:
+  /api/currencies:
+    get:
+      description: Возвращает все доступные валюты на указанную дату
+      parameters:
+      - description: Дата YYYY-MM-DD
+        in: query
+        name: date
+        required: true
+        type: string
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: invalid date format
+          schema:
+            type: string
+        "500":
+          description: failed to fetch currencies
+          schema:
+            type: string
+      summary: Получить все курсы на дату
+      tags:
+      - Currency
+  /api/currency:
+    get:
+      description: Возвращает курс конкретной валюты на указанную дату
+      parameters:
+      - description: Код валюты
+        in: query
+        name: charCode
+        required: true
+        type: string
+      - description: Дата YYYY-MM-DD
+        in: query
+        name: date
+        required: true
+        type: string
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/entity.Currency'
+        "400":
+          description: invalid date format
+          schema:
+            type: string
+        "404":
+          description: currency not found
+          schema:
+            type: string
+      summary: Получить курс валюты по коду и дате
+      tags:
+      - Currency
+swagger: "2.0"
